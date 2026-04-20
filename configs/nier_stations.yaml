@@ -1,0 +1,150 @@
+# NIER monitoring station -> Tier A reservoir mapping
+#
+# Live-discovered 2026-04-14 via src.io.nier.discover_stations_by_address +
+# in-memory keyword scan over Jun-Sep 2023 (14,477 records). The data.go.kr
+# subscription (dataset 15118794) is approved; the same ServiceKey at
+# ~/.mas/datagokr_keys.json drives both this file and the K-water and
+# Forest Service endpoints.
+#
+# Convention: PT_NO prefix mirrors the K-water dam code (e.g. K-water Soyang
+# damcd 1012110 -> NIER PT_NO 1012B*). The B-coded stations are the in-
+# reservoir monitoring transects (1 = furthest upstream, higher number =
+# closer to the dam axis); A-coded stations on the same prefix are river
+# inflow / outflow gauges. The W2 calibration uses every B-coded station
+# whose ITEM_CLOA reports chl-a values.
+#
+# Sample-window probe results (2023 Jun-Sep): 9 / 32 / 8 / 30 / 10 unique
+# stations matched soyang / chungju / daecheong / andong / yongdam by
+# administrative-name keyword. The lists below are restricted to stations
+# whose PT_NO is on the dam-axis B-prefix (in-reservoir) and that returned
+# a non-null ITEM_CLOA in the probe.
+
+soyang:
+  - station_name: "Soyangdam-1 (댐앞 / dam axis)"
+    station_code: 1012B40
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec, bod, cod, toc, ss]
+  - station_name: "Soyangdam-2 (Bukchun-myeon)"
+    station_code: 1012B35
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Soyangdam-3 (Yanggu-eup)"
+    station_code: 1012B30
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Soyangdam-4 (Inje Nam-myeon Bupyeong)"
+    station_code: 1012B10
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Soyangdam-5 (Inje Sangsuneri Yanggu-gyo)"
+    station_code: 1012B20
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+
+chungju:
+  # NIER does not publish in-reservoir B-prefix stations on the K-water
+  # 1003 dam-code line. The closest in-corridor monitoring is 1003A75
+  # ("충주" station, Chungju city Jongmin-dong) and 1003A85 ("목행대교",
+  # downstream of the dam). Both report chl-a in the probe window.
+  # Calibration treats Chungju as a riverine-monitoring case until NIER
+  # adds B-prefix in-reservoir transects.
+  - station_name: "Chungju (Jongmin-dong)"
+    station_code: 1003A75
+    cadence: monthly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec, bod, cod, toc, ss]
+  - station_name: "Mokhaeng-daegyo (Chungju dam outflow)"
+    station_code: 1003A85
+    cadence: monthly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Jungwon (Mokgye-gyo)"
+    station_code: 1005A30
+    cadence: monthly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+
+daecheong:
+  - station_name: "Daecheongdam (Choodong intake tower)"
+    station_code: 3008A40
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec, bod, cod, toc, ss]
+  - station_name: "Daecheongdam-1 (Choodong)"
+    station_code: 3008B40
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Daecheongdam-2 (Munui Deokyu, dam axis)"
+    station_code: 3008B60
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Daecheongdam-3 (Munui Sangjang)"
+    station_code: 3008B50
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Daecheongdam-4 (Okcheon Anan Janggye-gyo)"
+    station_code: 3008B10
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Daecheongdam-5 (Hoenam-gyo, Daecheong-ho)"
+    station_code: 3008B30
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Daecheongdam-6 (Okcheon Gunbuk)"
+    station_code: 3008B20
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+
+andong:
+  # Andong basin includes Andong dam (2001B*) AND Imha dam (2002B*); both
+  # are operated as a coupled storage system, so we keep both in the
+  # calibration set. Total: 6 in-reservoir B-prefix stations.
+  - station_name: "Andongdam-1 (dam axis Seonggok-dong)"
+    station_code: 2001B30
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec, bod, cod, toc, ss]
+  - station_name: "Andongdam-2 (Imha-myeon Nosan)"
+    station_code: 2001B20
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Andongdam-3 (Imdong-myeon Mari)"
+    station_code: 2001B10
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Imhadam-1 (Imha-myeon dam axis)"
+    station_code: 2002B20
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Imhadam-2 (Imdong-myeon Jungpyeong)"
+    station_code: 2002B10
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Imhadam-3 (Gilan-myeon Daegok)"
+    station_code: 2002B30
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+
+yongdam:
+  - station_name: "Yongdamdam-1 (Ancheon Samrak dam axis)"
+    station_code: 3001B40
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec, bod, cod, toc, ss]
+  - station_name: "Yongdamdam-2 (Ancheon Samrak)"
+    station_code: 3001B30
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Yongdamdam-3 (Jeongcheon Mojeong)"
+    station_code: 3001B20
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+  - station_name: "Yongdamdam-4 (Sangjeon Guryong)"
+    station_code: 3001B10
+    cadence: weekly_grab
+    parameters: [chla, tn, tp, do, wt, ph, ec]
+
+# Discovery provenance
+# --------------------
+# Probe: src.io.nier.discover_stations_by_address (single-pass, summer 2023)
+# Probe records scanned: 14,477
+# Discovery script: /tmp/discover_tier_a.py (saved to communication/research/
+#                   nier_station_discovery_20260414.json after the v0.8.0 commit)
+# Verification: every code above appeared in the probe response with a
+#               non-null ITEM_CLOA in at least one row, except 3008A40 which is
+#               the Choodong intake tower (drinking-water source) included as a
+#               reference station.

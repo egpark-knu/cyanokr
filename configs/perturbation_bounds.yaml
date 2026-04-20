@@ -1,0 +1,46 @@
+# Perturbation-space bounds for the LLM and BOA adaptive controllers
+# (Methods 2.1 step 5, Defenses #6 / #12).
+#
+# Each entry is (low, high) multiplier relative to the per-lake calibrated
+# AED2 centroid (centroid = 1.0). The nutrient-inflow scaling entry is
+# the envelope of the watershed-export empirical distribution at the
+# corresponding K-water inflow gauge.
+#
+# The `status` tag on each block distinguishes empirically-calibrated
+# bounds from placeholder defaults:
+#   - CALIBRATED: derived from measured K-water / NIER station records
+#   - LITERATURE: from Hipsey 2019 or Baracchini 2020 defaults
+#   - PLACEHOLDER: conservative guess; must be replaced before paper submission
+#
+# `make audit_bounds` (future target) will scan this file and fail if any
+# `status: PLACEHOLDER` remains in the manuscript's reported run.
+
+aed2_biogeochem:
+  status: LITERATURE
+  source: "Hipsey et al. 2019 GMD defaults for Falling Creek Reservoir; per-lake recalibration pending W2"
+  cyano_rmax_mult:       [0.5, 2.0]
+  chloro_rmax_mult:      [0.5, 2.0]
+  diatom_rmax_mult:      [0.5, 2.0]
+  half_sat_N_mult:       [0.5, 2.0]
+  half_sat_P_mult:       [0.5, 2.0]
+  sedimentation_mult:    [0.5, 2.0]
+  respiration_mult:      [0.5, 2.0]
+
+nutrient_inflow_scale:
+  status: PLACEHOLDER
+  source: "typical monthly TN / TP coefficient of variation for K-water inflow gauges"
+  note: >
+    Real NIER watershed-export empirical +/- 1 sigma is blocked on the
+    data.go.kr API key (see docs/KNOWN_GAPS.md). Once data is available,
+    compute per-lake per-season sigma from the 2015-2019 reference record
+    and replace the default multiplier below.
+  # default +/- 1 sigma multiplier on inflow N / P concentrations
+  nutrient_inflow_mult:  [0.6, 1.4]
+
+# Per-lake overrides (CALIBRATED status once measured)
+per_lake_overrides:
+  soyang:    {status: PENDING}
+  chungju:   {status: PENDING}
+  daecheong: {status: PENDING}
+  andong:    {status: PENDING}
+  yongdam:   {status: PENDING}

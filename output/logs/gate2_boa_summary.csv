@@ -1,0 +1,2 @@
+lake,n_rows,mean_delta,median_delta,cluster_acceptance_rate,fraction_improved,bounds_violation_count
+soyang,15,0.7752,0.7542,0.7772,0.9333,0

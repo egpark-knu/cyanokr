@@ -1,0 +1,96 @@
+# Tier A Reservoirs -- 5 primary study sites for CyanoKR
+# Coordinates are approximate dam location (verify against K-water published)
+# H-A-V curves fetched separately into data/raw/dam_hav/<name>/
+---
+lakes:
+  soyang:
+    name_en: Soyang Dam
+    lat: 37.9493
+    lon: 127.8169
+    basin: Bukhan River
+    capacity_Mm3: 2900
+    surface_area_km2: 70
+    max_depth_m: 118
+    dam_height_m: 123.0
+    dam_crest_elev_m: 198.0   # EL.m, K-water published (verify)
+    built: 1973
+    operator: K-water
+    has_hourly_chla: true   # K-water automated in-situ station available
+    chla_station_ids: []    # to be filled
+    algae_alert_region: Soyang Lake
+    priority: 1             # start here for smoke test
+
+  chungju:
+    name_en: Chungju Dam
+    lat: 36.9931
+    lon: 128.0017
+    basin: Namhan River
+    capacity_Mm3: 2750
+    surface_area_km2: 67
+    max_depth_m: 97
+    dam_height_m: 97.5
+    dam_crest_elev_m: 145.0  # verify
+    built: 1985
+    operator: K-water
+    has_hourly_chla: true
+    chla_station_ids: []
+    algae_alert_region: Chungju Lake
+    priority: 2
+
+  daecheong:
+    name_en: Daecheong Dam
+    lat: 36.4783
+    lon: 127.4858
+    basin: Geum River
+    capacity_Mm3: 1490
+    surface_area_km2: 72
+    max_depth_m: 72
+    dam_height_m: 72.0
+    dam_crest_elev_m: 80.0   # verify
+    built: 1980
+    operator: K-water
+    has_hourly_chla: true
+    chla_station_ids: []
+    algae_alert_region: Daecheong Lake
+    priority: 3
+
+  andong:
+    name_en: Andong Dam
+    lat: 36.5725
+    lon: 128.7764
+    basin: Nakdong River
+    capacity_Mm3: 1248
+    surface_area_km2: 51
+    max_depth_m: 83
+    dam_height_m: 83.0
+    dam_crest_elev_m: 161.0  # verify
+    built: 1976
+    operator: K-water
+    has_hourly_chla: true
+    chla_station_ids: []
+    algae_alert_region: Andong Lake
+    priority: 4
+
+  yongdam:
+    name_en: Yongdam Dam
+    lat: 35.9428
+    lon: 127.5247
+    basin: Geum River
+    capacity_Mm3: 815
+    surface_area_km2: 36.24
+    max_depth_m: 70
+    dam_height_m: 70.0
+    dam_crest_elev_m: 265.5  # verify
+    built: 2001
+    operator: K-water
+    has_hourly_chla: true
+    chla_station_ids: []
+    algae_alert_region: Yongdam Lake
+    priority: 5
+
+simulation_period:
+  calibration_start: "2018-01-01"
+  calibration_end:   "2022-12-31"
+  validation_start:  "2023-01-01"
+  validation_end:    "2024-12-31"
+  forecast_window_days: 14  # agent produces 14-day bloom-onset alerts

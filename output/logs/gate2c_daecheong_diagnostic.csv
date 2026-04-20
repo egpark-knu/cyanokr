@@ -1,0 +1,12 @@
+experiment,iter,proposal_params_json,max_retries,cluster_attempts,cluster_accepted,T_final,notes
+A_budget,1,"{""chloro_rmax_mult"": 0.5375161328340003, ""cyano_rmax_mult"": 1.4591401976868257, ""diatom_rmax_mult"": 0.9125439775536789, ""half_sat_N_mult"": 0.8348161072232341, ""half_sat_P_mult"": 1.6047068212460185, ""nutrient_inflow_mult"": 0.6695510661035329, ""respiration_mult"": 1.8382693515572681, ""sedimentation_mult"": 1.515049231134367}",100,2,True,19.984121475335673,single BOA proposal under retry cap 100
+B_zero_perturbation,1,{},20,1,False,2.9754234170851515,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,2,{},20,1,False,2.9754234170851515,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,3,{},20,1,False,36.09632195639525,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,4,{},20,1,False,36.09632195639525,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,5,{},20,1,False,2.9754234170851515,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,6,{},20,1,False,2.9754234170851515,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,7,{},20,1,False,36.09632195639525,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,8,{},20,1,False,36.09632195639525,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,9,{},20,1,False,36.09632195639525,fresh baseline subprocess draw; native acceptance sample
+B_zero_perturbation,10,{},20,1,True,20.005775953838228,fresh baseline subprocess draw; native acceptance sample

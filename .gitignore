@@ -1,0 +1,36 @@
+# Secrets
+.env
+*.key
+*.pem
+.secrets/
+credentials*
+*token*
+
+# Large data
+*.nc
+*.tif
+*.zip
+*.gz
+data/erie/
+data/milford/forcing/
+archive/
+tmp/
+lightning_logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Submission files (not code)
+submission/
+manuscript/

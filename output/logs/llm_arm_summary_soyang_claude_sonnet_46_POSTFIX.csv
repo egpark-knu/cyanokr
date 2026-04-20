@@ -1,0 +1,2 @@
+lake,n_rows,mean_delta,median_delta,cluster_acceptance_rate,fraction_improved,bounds_violation_count,scope_bound
+soyang,15,0.9106,0.4392,0.75,0.9333,0,postfix-replication:single-backend-claude-sonnet-46

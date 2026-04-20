@@ -1,0 +1,22 @@
+{
+  "lake": "soyang",
+  "period": "2024-06-01..2024-09-30",
+  "glm_version": "v0.9.3+1 (NIER-seeded init, 122-day window, full Codex Option 4)",
+  "caveat": "Sep 30 T_surf = 36.54 C (runaway warming; uncalibrated sw_factor/ce/ch/cd); v0.9.4 target",
+  "modis": {
+    "n_matched": 71,
+    "rmse_c": 8.090770575254025,
+    "bias_c": 6.801710074482923,
+    "pearson_r": 0.20000961885616855,
+    "nse": -4.462738711989289,
+    "kge": 0.15298382106495878
+  },
+  "landsat": {
+    "n_matched": 15,
+    "rmse_c": 4.454730264421249,
+    "bias_c": 3.604644988840639,
+    "pearson_r": 0.6467700158871513,
+    "nse": -1.7029500877313684,
+    "kge": 0.5514343592580166
+  }
+}

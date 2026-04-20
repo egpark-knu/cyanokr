@@ -1,0 +1,18 @@
+{
+  "repo": "/Users/eungyupark/Library/CloudStorage/Dropbox/myproj/dev_260414_reservoir",
+  "audited_docs": [
+    "docs/REVIEWER_DEFENSES.md",
+    "manuscript/02_methods_draft.md",
+    "manuscript/04_results_template.md",
+    "manuscript/05_discussion_template.md",
+    "manuscript/03_data_section_draft.md",
+    "manuscript/00_abstract_template.md",
+    "manuscript/supplementary/S3_ks_distribution_template.md"
+  ],
+  "summary": {
+    "critical": 0,
+    "warning": 0,
+    "total_findings": 0
+  },
+  "findings": []
+}

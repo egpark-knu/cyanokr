@@ -1,0 +1,110 @@
+
+&glm_setup
+   sim_name = 'milford_lake'
+   max_layers = 500
+   min_layer_vol = 0.5
+   min_layer_thick = 0.15
+   max_layer_thick = 0.50
+   density_model = 1
+   non_avg = .true.
+/
+&time
+   timefmt = 2
+   start = '2019-01-01 00:00:00'
+   stop = '2019-12-31 00:00:00'
+   dt = 3600
+   num_days = 365
+   timezone = -6.0
+/
+&output
+   out_dir = 'output'
+   out_fn = 'output'
+   nsave = 24
+/
+&init_profiles
+   lake_depth = 18.0
+   num_depths = 3
+   the_depths = 1.0, 9.0, 17.0
+   the_temps = 3.0, 3.0, 3.0
+   the_sals = 0.0, 0.0, 0.0
+/
+&morphometry
+   lake_name = 'Milford Lake'
+   latitude = 39.08
+   longitude = -96.90
+   bsn_len = 25000
+   bsn_wid = 4000
+   crest_elev = 349.0
+   bsn_vals = 10
+   H = 331.0, 333.0, 335.0, 337.0, 339.0, 341.0, 343.0, 345.0, 347.0, 349.0
+   A = 100000, 2000000, 8000000, 16000000, 24000000, 32000000, 40000000, 50000000, 58000000, 64000000
+/
+&meteorology
+   met_sw = .true.
+   lw_type = 'LW_IN'
+   rain_sw = .false.
+   atm_stab = 0
+   catchrain = .false.
+   meteo_fl = 'milford_met_2019.csv'
+   subdaily = .false.
+   sw_factor = 0.93
+   lw_factor = 1.0
+   ce = 0.0023
+   ch = 0.0023
+   cd = 0.0013
+/
+&inflow
+   num_inflows = 1
+   names_of_strms = 'Republican'
+   strm_hf_angle = 75.0
+   strmbd_slope = 0.01
+   strmbd_drag = 0.016
+   inflow_factor = 1.0
+   inflow_fl = 'republican_inflow_2019.csv'
+   inflow_varnum = 3
+   inflow_vars = 'FLOW','TEMP','SALT'
+/
+&outflow
+   num_outlet = 1
+   flt_off_sw = .false.
+   outl_elvs = 347.0
+   bsn_len_outl = 25000
+   bsn_wid_outl = 4000
+   outflow_fl = 'milford_outflow_2019.csv'
+   outflow_factor = 1.0
+/
+&mixing
+   coef_mix_conv = 0.125
+   coef_wind_stir = 0.23
+   coef_mix_shear = 0.20
+   coef_mix_turb = 0.51
+   coef_mix_KH = 0.30
+   coef_mix_hyp = 0.5
+   deep_mixing = 2
+/
+&light
+   light_mode = 0
+   n_bands = 4
+   light_extc = 1.0, 0.5, 2.0, 4.0
+   energy_frac = 0.51, 0.45, 0.035, 0.005
+   Benthic_Imin = 10
+   Kw = 1.0
+/
+&sediment
+   benthic_mode = 2
+   sed_heat_Ksoil = 1.2
+   n_zones = 2
+   zone_heights = 9.0, 19.0
+   sed_heat_model = 1
+   sed_temp_mean = 12.0, 14.0
+   sed_temp_amplitude = 6.0, 6.0
+   sed_temp_peak_doy = 230, 230
+/
+&snowice
+   snow_albedo_factor = 1.0
+   snow_rho_max = 300
+   snow_rho_min = 50
+/
+&debugging
+   disable_evap = .false.
+/
