@@ -50,4 +50,6 @@ Park, E., Kim, T., Park, J., Jin, A. (2026). CyanoKR: An open-source LLM-agent f
 
 ## License
 
-Apache-2.0
+CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0 International)
+
+For commercial licensing inquiries, contact egpark@knu.ac.kr.

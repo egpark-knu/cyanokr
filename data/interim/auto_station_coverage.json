@@ -1,0 +1,48 @@
+{
+  "seed_stations_per_lake": {
+    "soyang": [
+      {
+        "name": "소양호",
+        "code": null,
+        "chla_available": "likely (NIER 조류 기준지점)"
+      }
+    ],
+    "chungju": [
+      {
+        "name": "충주호",
+        "code": null,
+        "chla_available": "likely"
+      }
+    ],
+    "daecheong": [
+      {
+        "name": "회남",
+        "code": null,
+        "chla_available": "yes (조류경보 기준지점)"
+      },
+      {
+        "name": "대청호",
+        "code": null,
+        "chla_available": "yes"
+      }
+    ],
+    "andong": [
+      {
+        "name": "안동호",
+        "code": null,
+        "chla_available": "likely"
+      }
+    ],
+    "yongdam": [
+      {
+        "name": "용담호",
+        "code": null,
+        "chla_available": "likely"
+      }
+    ]
+  },
+  "n_lakes_with_station": 5,
+  "n_lakes_total": 5,
+  "decision": "USE_AS_PRIMARY",
+  "note": "Seed list based on 조류경보제 기준지점 and 4대강 자동측정망 public documentation. Station codes require NIER API key to confirm and to retrieve actual time series. If hourly chl-a is available for ALL 5 Tier A lakes, integrate as short-term precursor. Otherwise use it where available and frame uneven coverage as evidence for broader monitoring network deployment."
+}

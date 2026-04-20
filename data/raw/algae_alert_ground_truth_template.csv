@@ -1,0 +1,11 @@
+lake,date_from,date_to,level,source_type,source_url,notes
+# 조류경보제 historical ground truth — Template for manual/semi-automated curation
+# Levels: 관심 | 경계 | 대발생
+# source_type: NIER_bulletin | MOE_press_release | news_article | other
+#
+# EXAMPLE ROWS (to be verified against primary sources before paper submission):
+# daecheong,2024-06-20,2024-08-10,경계,NIER_bulletin,https://water.nier.go.kr/...,회남 기준지점 경계단계 발령
+# andong,2023-07-15,2023-09-22,관심,NIER_bulletin,https://water.nier.go.kr/...,안동호 관심단계 유지
+# yongdam,2022-08-05,2022-10-01,경계,MOE_press_release,https://me.go.kr/home/web/board/read.do?...,용담호 경계 발령
+#
+# Fill with verified records (palyer browser session scrape or 팀원이 directly copy-paste).

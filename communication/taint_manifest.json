@@ -1,0 +1,27 @@
+{
+  "taint_cutoff": "2026-04-16T17:58:00+0900",
+  "reason": "Gate 2c Experiment B (Daecheong 10 zero-perturbation baseline draws, full Jun-Sep 2024 seasonal window) produced bit-identical T_final values across fresh subprocesses — 3 fixed T_final values repeating (2.975 / 36.096 / 20.006 °C), 10% native acceptance. This observation does not, by itself, confirm or refute §2.3's OpenMP thread-order non-determinism claim; it only records that under the current seasonal-window harness the fresh-subprocess draws repeat rather than vary. Sentinel + HP both require that any causal or mechanistic reframing (e.g., 'deterministic multi-basin collapse') is DEFERRED until Gate 2d-extension (full-window path compare) and Soyang oxidation check close the mechanism. Daecheong-facing §2.3 + §4.1 claims are provisional until that closure.",
+  "primary_source_reference": "output/logs/gate2c_daecheong_diagnostic.csv + communication/research/gate2c_daecheong_verdict_20260416.md",
+  "tainted_paths": [
+    "output/logs/thermal_skill_table.csv (daecheong row specifically — 3.91 °C aggregate may be a single-outcome reporting rather than ensemble-mean across the 3 fixed T_final values observed; interpretation TBD pending mechanism closure)",
+    "manuscript/02_methods_draft.md §2.3 software-determinism disclosure (OpenMP claim unverified at this session)",
+    "manuscript/04_results_template.md §4.1 Daecheong-specific thermal numbers (single-outcome vs ensemble-mean interpretation unresolved)",
+    "output/logs/asos_vs_era5_daecheong.csv (forcing side is clean; daecheong-lake-SPECIFIC outputs downstream of GLM are suspect)"
+  ],
+  "not_tainted": [
+    "scripts/04_retry_physical_cluster.sh (the retry wrapper itself is fine; behavior may differ from gate2_runner path)",
+    "output/logs/asos_vs_era5_summary.csv (forcing side only)",
+    "output/figures/figS1_asos_vs_era5.png (forcing-side figure; daecheong panel in that figure is ERA5 vs ASOS, not GLM output)",
+    "Soyang / Chungju / Andong / Yongdam thermal skill rows (subject to Soyang oxidation check but not primary-suspect)"
+  ],
+  "trust_floor_date": "2026-04-16",
+  "recovery_protocol": [
+    "1. Run scripts/04_retry_physical_cluster.sh daecheong 2024-06-01 2024-06-03 with logging of each fresh-subprocess T_final. Compare to gate2_runner Experiment B distribution.",
+    "2. If 04_retry path also produces the same 3-fixed-T_final repetition pattern on the full seasonal window → §2.3 OpenMP non-determinism claim requires direct re-evaluation (write observation-only update, mechanism deferred).",
+    "3. If 04_retry path produces diverse T_final (i.e., actual per-subprocess variation) → gate2_runner is the buggy path; fix the in-process vs subprocess invocation.",
+    "4. Run Soyang oxidation check (same 10-draw zero-perturbation) to scope contamination.",
+    "5. After root-cause isolation: lock §2.3 + §4.1 Daecheong numbers with honest rewrite or provisional-hold annotation."
+  ],
+  "manuscript_treatment": "Daecheong §2.3 + §4.1 claims are PROVISIONAL until recovery protocol completes. Soyang Gate 2 93% improved statistic is a perturbation-associated acceptance-distribution shift under the current harness (observational label only, no causal-mechanism interpretation). Do NOT reframe this finding as novelty in §5 Discussion until mechanism is closed. Per Sentinel + HP joint guidance 2026-04-16 18:08 KST: 'deterministic multi-basin collapse' and 'basin' language are DEFERRED; acceptable current-stage wording is limited to '3 fixed T_final values repeating across fresh subprocesses' as observation.",
+  "gate2d_observation_2026-04-16": "Gate 2d path compare (scripts/04_retry vs gate2_runner, each N=10 fresh subprocesses) on the SHORT 2024-06-01 → 2024-06-03 window produced 100% in-cluster acceptance on BOTH paths with 4-5 unique T_final values ([22.4, 22.4, 24.1, 24.2, 24.4] °C band). This DOES NOT reproduce the Gate 2c full-seasonal-window finding. No path-mechanics explanation supported by data alone. Next step per Codex Gate 2d verdict: re-run same apples-to-apples comparison on the FULL seasonal Jun-Sep 2024 window before any §2.3 rewrite or gate2_runner fix."
+}

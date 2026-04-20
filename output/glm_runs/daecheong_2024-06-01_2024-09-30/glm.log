@@ -1,0 +1,654 @@
+
+     Reading configuration from glm3.nml
+     NOTE: value for base_elev is no longer used; A[1] is assumed.
+     VolAtCrest= 1101887922.73439; MaxVol= 1101887922.73439 (m3)
+     'sediment' section present, simulating sediment heating
+     WARNING last zone height is less than maximum depth
+        ... adding an extra zone to compensate
+     'wq_setup': split_factor 1 mobility_off 0 bioshade_feedback 1 repair_state 1 ode_method 1 benthic_mode 2 do_plots 0
+     
+    -------------------------------------------------------
+    |  General Lake Model (GLM)   Version 3.3.3           |
+    -------------------------------------------------------
+     
+     glm built using gcc version 4.2.1
+     build date 20250910-0615UTC
+
+     nDays= 121; timestep= 3600.000000 (s)
+     Maximum lake depth is 72.000000
+     Depth where flow will occur over the crest is 72.000000
+       *sed_temp_mean[0] =   11.39073
+
+  ---------------------- AED Variables Summary ----------------------
+ Var name           | Module           | Type | ID | Usage (ie who linked to me)
+
+ ENVIRONMENT:
+ temperature          ???                 3D   ---   TRC, NCS, OXY, CAR, SIL,
+                                                    NIT, PHS, OGM, PHY
+ salinity             ???                 3D   ---   TRC, NCS, OXY, CAR, NIT,
+                                                    PHS, OGM, PHY
+ density              ???                 3D   ---   OGM, PHY
+ layer_ht             ???                 3D   ---   OXY, CAR, PHS, OGM, PHY
+ layer_area           ???                 2D   ---   OXY
+ rain                 ???                 2D   ---
+ extc_coef            ???                 3D   ---   CAR, OGM, PHY, TOT
+ tss                  ???                 3D   ---
+ cell_vel             ???                 3D   ---
+ nir                  ???                 3D   ---
+ par                  ???                 3D   ---   CAR, OGM, PHY, TOT
+ uva                  ???                 3D   ---   OGM
+ uvb                  ???                 3D   ---   OGM
+ pressure             ???                 3D   ---
+ depth                ???                 3D   ---
+ sed_zone             ???                 2D   ---   SDF, PHY
+ wind_speed           ???                 2D   ---   OXY, CAR
+ par_sf               ???                 2D   ---   PHY
+ taub                 ???                 2D   ---
+ air_temp             ???                 2D   ---
+ humidity             ???                 2D   ---
+ col_depth            ???                 2D   ---   CAR
+ longitude            ???                 2D   ---
+ latitude             ???                 2D   ---
+ yearday              ???                 2D   ---
+ timestep             ???                 2D   ---
+ air_pres             ???                 2D   ---
+
+ STATE:
+ TRC_tr1              aed_tracer          3D   TRC
+ TRC_age              aed_tracer          3D   TRC
+ NCS_ss1              aed_noncohesive     3D   NCS   PHS
+ NCS_ss1_sed          aed_noncohesive     SZ   NCS
+ NCS_ss2              aed_noncohesive     3D   NCS
+ NCS_ss2_sed          aed_noncohesive     SZ   NCS
+ OXY_oxy              aed_oxygen          3D   OXY   CAR, SIL, NIT, PHS, OGM, PHY
+ CAR_dic              aed_carbon          3D   CAR   OGM, PHY
+ CAR_pH               aed_carbon          3D   CAR
+ CAR_ch4              aed_carbon          3D   CAR
+ SIL_rsi              aed_silica          3D   SIL   PHY
+ NIT_amm              aed_nitrogen        3D   NIT   OGM, PHY, TOT
+ NIT_nit              aed_nitrogen        3D   NIT   OGM, PHY, TOT
+ PHS_frp              aed_phosphorus      3D   PHS   OGM, PHY, TOT
+ PHS_frp_ads          aed_phosphorus      3D   PHS
+ OGM_doc              aed_organic_matter  3D   OGM   PHY, TOT
+ OGM_poc              aed_organic_matter  3D   OGM   PHY, TOT
+ OGM_don              aed_organic_matter  3D   OGM   PHY, TOT
+ OGM_pon              aed_organic_matter  3D   OGM   PHY, TOT
+ OGM_dop              aed_organic_matter  3D   OGM   PHY, TOT
+ OGM_pop              aed_organic_matter  3D   OGM   PHY, TOT
+ OGM_docr             aed_organic_matter  3D   OGM   TOT
+ OGM_donr             aed_organic_matter  3D   OGM   TOT
+ OGM_dopr             aed_organic_matter  3D   OGM   TOT
+ OGM_cpom             aed_organic_matter  3D   OGM   TOT
+ PHY_cyano            aed_phytoplankton   3D   PHY
+ PHY_cyano_IN         aed_phytoplankton   3D   PHY
+ PHY_cyano_IP         aed_phytoplankton   3D   PHY
+ PHY_green            aed_phytoplankton   3D   PHY
+ PHY_green_IN         aed_phytoplankton   3D   PHY
+ PHY_green_IP         aed_phytoplankton   3D   PHY
+ PHY_diatom           aed_phytoplankton   3D   PHY
+ PHY_diatom_IN        aed_phytoplankton   3D   PHY
+ PHY_diatom_IP        aed_phytoplankton   3D   PHY
+
+ DIAGNOSTIC:
+ SDF_Fsed_oxy         aed_sedflux         SZ   SDF   OXY
+ SDF_Fsed_ch4         aed_sedflux         SZ   SDF   CAR
+ SDF_Fsed_amm         aed_sedflux         SZ   SDF   NIT
+ SDF_Fsed_nit         aed_sedflux         SZ   SDF   NIT
+ SDF_Fsed_frp         aed_sedflux         SZ   SDF   PHS
+ TRC_tr1_vvel         aed_tracer          3D   TRC
+ NCS_ss1_vvel         aed_noncohesive     3D   NCS   PHS
+ NCS_ss1_set          aed_noncohesive     3D   NCS
+ NCS_ss2_vvel         aed_noncohesive     3D   NCS
+ NCS_ss2_set          aed_noncohesive     3D   NCS
+ NCS_ss_sed           aed_noncohesive     SZ   NCS
+ NCS_set              aed_noncohesive     3D   NCS
+ NCS_swi              aed_noncohesive     SZ   NCS
+ NCS_swi_dz           aed_noncohesive     SZ   NCS
+ OXY_sat              aed_oxygen          3D   OXY
+ OXY_oxy_dsf          aed_oxygen          SZ   OXY
+ OXY_oxy_atm          aed_oxygen          SZ   OXY
+ OXY_oxy_dsfv         aed_oxygen          3D   OXY
+ OXY_oxy_atmv         aed_oxygen          3D   OXY
+ CAR_pCO2             aed_carbon          3D   CAR
+ CAR_sed_dic          aed_carbon          SZ   CAR
+ CAR_atm_co2_flux     aed_carbon          SZ   CAR
+ CAR_ch4ox            aed_carbon          3D   CAR
+ CAR_ch4_dsf          aed_carbon          SZ   CAR
+ CAR_ch4_atm          aed_carbon          SZ   CAR
+ SIL_dsf_rsi          aed_silica          SZ   SIL
+ NIT_amm_dsf          aed_nitrogen        SZ   NIT
+ NIT_nit_dsf          aed_nitrogen        SZ   NIT
+ NIT_nitrif           aed_nitrogen        3D   NIT
+ NIT_denit            aed_nitrogen        3D   NIT
+ NIT_anammox          aed_nitrogen        3D   NIT
+ NIT_dnra             aed_nitrogen        3D   NIT
+ PHS_frp_ads_set      aed_phosphorus      3D   PHS
+ PHS_frp_ads_res      aed_phosphorus      SZ   PHS
+ PHS_frp_ads_swi      aed_phosphorus      SZ   PHS
+ PHS_frp_srp          aed_phosphorus      3D   PHS
+ PHS_frp_dsf          aed_phosphorus      SZ   PHS
+ OGM_poc_set          aed_organic_matter  3D   OGM
+ OGM_cpom_set         aed_organic_matter  3D   OGM
+ OGM_pon_set          aed_organic_matter  3D   OGM
+ OGM_pop_set          aed_organic_matter  3D   OGM
+ OGM_cdom             aed_organic_matter  3D   OGM
+ OGM_toc_sed          aed_organic_matter  SZ   OGM
+ OGM_ton_sed          aed_organic_matter  SZ   OGM
+ OGM_top_sed          aed_organic_matter  SZ   OGM
+ OGM_poc_swi          aed_organic_matter  SZ   OGM
+ OGM_doc_swi          aed_organic_matter  SZ   OGM
+ OGM_pon_swi          aed_organic_matter  SZ   OGM
+ OGM_don_swi          aed_organic_matter  SZ   OGM
+ OGM_pop_swi          aed_organic_matter  SZ   OGM
+ OGM_dop_swi          aed_organic_matter  SZ   OGM
+ OGM_poc_res          aed_organic_matter  SZ   OGM
+ OGM_pon_res          aed_organic_matter  SZ   OGM
+ OGM_pop_res          aed_organic_matter  SZ   OGM
+ OGM_poc_hyd          aed_organic_matter  3D   OGM
+ OGM_pon_hyd          aed_organic_matter  3D   OGM
+ OGM_pop_hyd          aed_organic_matter  3D   OGM
+ OGM_doc_min          aed_organic_matter  3D   OGM
+ OGM_don_min          aed_organic_matter  3D   OGM
+ OGM_dop_min          aed_organic_matter  3D   OGM
+ OGM_doc_anaerobic    aed_organic_matter  3D   OGM
+ OGM_doc_denit        aed_organic_matter  3D   OGM
+ OGM_docr_min         aed_organic_matter  3D   OGM
+ OGM_donr_min         aed_organic_matter  3D   OGM
+ OGM_dopr_min         aed_organic_matter  3D   OGM
+ OGM_cpom_bdown       aed_organic_matter  3D   OGM
+ OGM_bod5             aed_organic_matter  3D   OGM
+ OGM_pom_vvel         aed_organic_matter  3D   OGM
+ OGM_cpom_vvel        aed_organic_matter  3D   OGM
+ PHY_cyano_NtoP       aed_phytoplankton   3D   PHY
+ PHY_cyano_fI         aed_phytoplankton   3D   PHY
+ PHY_cyano_fNit       aed_phytoplankton   3D   PHY
+ PHY_cyano_fPho       aed_phytoplankton   3D   PHY
+ PHY_cyano_fSil       aed_phytoplankton   3D   PHY
+ PHY_cyano_fT         aed_phytoplankton   3D   PHY
+ PHY_cyano_fSal       aed_phytoplankton   3D   PHY
+ PHY_cyano_gpp_c      aed_phytoplankton   3D   PHY
+ PHY_cyano_rsp_c      aed_phytoplankton   3D   PHY
+ PHY_cyano_exc_c      aed_phytoplankton   3D   PHY
+ PHY_cyano_mor_c      aed_phytoplankton   3D   PHY
+ PHY_cyano_set_c      aed_phytoplankton   3D   PHY
+ PHY_cyano_gpp_n      aed_phytoplankton   3D   PHY
+ PHY_cyano_rsp_n      aed_phytoplankton   3D   PHY
+ PHY_cyano_exc_n      aed_phytoplankton   3D   PHY
+ PHY_cyano_mor_n      aed_phytoplankton   3D   PHY
+ PHY_cyano_set_n      aed_phytoplankton   3D   PHY
+     glm_aed built using gfortran version           15 .           1 .           0
+     libaed enabled.... init_glm_aed processing: aed/aed.nml
+
+     ---------- AED config : start ----------
+     libaed-water version 2.1.5
+     libaed built using gfortran version           15 .           1 .           0
+     libaed-ben version 2.1.5
+     libaed built using gfortran version           15 .           1 .           0
+     libaed-demo version 2.1.5
+     libaed built using gfortran version           15 .           1 .           0
+     libaed-riparian not included 
+     libaed-lighting not included
+     libaed-dev not included
+      Processing aed_models config from aed/aed.nml
+         aed_sedflux configuration
+           ******************************* 
+           module aed_sedflux : configured for zone_averaging 
+           ******************************* 
+         aed_tracer configuration
+           ******************************* 
+           module aed_tracer : configured for zone_averaging 
+           ******************************* 
+         aed_noncohesive configuration
+           ******************************* 
+           module aed_noncohesive : configured for zone_averaging 
+           ******************************* 
+         aed_oxygen configuration
+           ******************************* 
+           module aed_oxygen : configured for zone_averaging 
+           ******************************* 
+         aed_carbon configuration
+           ******************************* 
+           module aed_carbon : configured for zone_averaging 
+           ******************************* 
+         aed_silica configuration
+           ******************************* 
+           module aed_silica : configured for zone_averaging 
+           ******************************* 
+         aed_nitrogen configuration
+           ******************************* 
+           module aed_nitrogen : configured for zone_averaging 
+           ******************************* 
+         aed_phosphorus configuration
+           PO4 is adsorbing to NCS_ss1
+           ... found
+           Checking for associated _vvel link array NCS_ss1_vvel
+           ... found
+           ******************************* 
+           module aed_phosphorus : configured for zone_averaging 
+           ******************************* 
+         aed_organic_matter configuration
+           ******************************* 
+           module aed_organic_matter : configured for zone_averaging 
+           ******************************* 
+         aed_phytoplankton configuration
+           Solving temperature functions for phytoplankton - 
+            using the form : f(T) = v^(T-20)-v^(k(T-a))+b
+           ******************************* 
+           module aed_phytoplankton : configured for zone_averaging 
+           ******************************* 
+         aed_totals configuration
+           ******************************* 
+           module aed_totals : configured for zone_averaging 
+           ******************************* 
+       ... nml file parsing completed.
+
+     AED : n_aed_vars  = 219 ; MaxLayers         =  600
+     AED : n_vars      =  32 ; n_vars_ben        =   2
+     AED : n_vars_diag = 123 ; n_vars_diag_sheet =  35
+
+     Configured AED variables to simulate:
+       S(   1) water column variable     : TRC_tr1
+       S(   2) water column variable     : TRC_age
+       S(   3) water column variable     : NCS_ss1
+       S(   4) water column variable     : NCS_ss2
+       S(   5) water column variable     : OXY_oxy
+       S(   6) water column variable     : CAR_dic
+       S(   7) water column variable     : CAR_pH
+       S(   8) water column variable     : CAR_ch4
+       S(   9) water column variable     : SIL_rsi
+       S(  10) water column variable     : NIT_amm
+       S(  11) water column variable     : NIT_nit
+       S(  12) water column variable     : PHS_frp
+       S(  13) water column variable     : PHS_frp_ads
+       S(  14) water column variable     : OGM_doc
+       S(  15) water column variable     : OGM_poc
+       S(  16) water column variable     : OGM_don
+       S(  17) water column variable     : OGM_pon
+       S(  18) water column variable     : OGM_dop
+       S(  19) water column variable     : OGM_pop
+       S(  20) water column variable     : OGM_docr
+       S(  21) water column variable     : OGM_donr
+       S(  22) water column variable     : OGM_dopr
+       S(  23) water column variable     : OGM_cpom
+       S(  24) water column variable     : PHY_cyano
+       S(  25) water column variable     : PHY_cyano_IN
+       S(  26) water column variable     : PHY_cyano_IP
+       S(  27) water column variable     : PHY_green
+       S(  28) water column variable     : PHY_green_IN
+       S(  29) water column variable     : PHY_green_IP
+       S(  30) water column variable     : PHY_diatom
+       S(  31) water column variable     : PHY_diatom_IN
+       S(  32) water column variable     : PHY_diatom_IP
+       B(   1) bottom variable           + NCS_ss1_sed
+       B(   2) bottom variable           + NCS_ss2_sed
+       D(   1) water column diagnostic   > TRC_tr1_vvel
+       D(   2) water column diagnostic   > NCS_ss1_vvel
+       D(   3) water column diagnostic   > NCS_ss1_set
+       D(   4) water column diagnostic   > NCS_ss2_vvel
+       D(   5) water column diagnostic   > NCS_ss2_set
+       D(   6) water column diagnostic   > NCS_set
+       D(   7) water column diagnostic   > OXY_sat
+       D(   8) water column diagnostic   > OXY_oxy_dsfv
+       D(   9) water column diagnostic   > OXY_oxy_atmv
+       D(  10) water column diagnostic   > CAR_pCO2
+       D(  11) water column diagnostic   > CAR_ch4ox
+       D(  12) water column diagnostic   > NIT_nitrif
+       D(  13) water column diagnostic   > NIT_denit
+       D(  14) water column diagnostic   > NIT_anammox
+       D(  15) water column diagnostic   > NIT_dnra
+       D(  16) water column diagnostic   > PHS_frp_ads_set
+       D(  17) water column diagnostic   > PHS_frp_srp
+       D(  18) water column diagnostic   > OGM_poc_set
+       D(  19) water column diagnostic   > OGM_cpom_set
+       D(  20) water column diagnostic   > OGM_pon_set
+       D(  21) water column diagnostic   > OGM_pop_set
+       D(  22) water column diagnostic   > OGM_cdom
+       D(  23) water column diagnostic   > OGM_poc_hyd
+       D(  24) water column diagnostic   > OGM_pon_hyd
+       D(  25) water column diagnostic   > OGM_pop_hyd
+       D(  26) water column diagnostic   > OGM_doc_min
+       D(  27) water column diagnostic   > OGM_don_min
+       D(  28) water column diagnostic   > OGM_dop_min
+       D(  29) water column diagnostic   > OGM_doc_anaerobic
+       D(  30) water column diagnostic   > OGM_doc_denit
+       D(  31) water column diagnostic   > OGM_docr_min
+       D(  32) water column diagnostic   > OGM_donr_min
+       D(  33) water column diagnostic   > OGM_dopr_min
+       D(  34) water column diagnostic   > OGM_cpom_bdown
+       D(  35) water column diagnostic   > OGM_bod5
+       D(  36) water column diagnostic   > OGM_pom_vvel
+       D(  37) water column diagnostic   > OGM_cpom_vvel
+       D(  38) water column diagnostic   > PHY_cyano_NtoP
+       D(  39) water column diagnostic   > PHY_cyano_fI
+       D(  40) water column diagnostic   > PHY_cyano_fNit
+       D(  41) water column diagnostic   > PHY_cyano_fPho
+       D(  42) water column diagnostic   > PHY_cyano_fSil
+       D(  43) water column diagnostic   > PHY_cyano_fT
+       D(  44) water column diagnostic   > PHY_cyano_fSal
+       D(  45) water column diagnostic   > PHY_cyano_gpp_c
+       D(  46) water column diagnostic   > PHY_cyano_rsp_c
+       D(  47) water column diagnostic   > PHY_cyano_exc_c
+       D(  48) water column diagnostic   > PHY_cyano_mor_c
+       D(  49) water column diagnostic   > PHY_cyano_set_c
+       D(  50) water column diagnostic   > PHY_cyano_gpp_n
+       D(  51) water column diagnostic   > PHY_cyano_rsp_n
+       D(  52) water column diagnostic   > PHY_cyano_exc_n
+       D(  53) water column diagnostic   > PHY_cyano_mor_n
+       D(  54) water column diagnostic   > PHY_cyano_set_n
+       D(  55) water column diagnostic   > PHY_cyano_gpp_p
+       D(  56) water column diagnostic   > PHY_cyano_rsp_p
+       D(  57) water column diagnostic   > PHY_cyano_exc_p
+       D(  58) water column diagnostic   > PHY_cyano_mor_p
+       D(  59) water column diagnostic   > PHY_cyano_set_p
+       D(  60) water column diagnostic   > PHY_green_NtoP
+       D(  61) water column diagnostic   > PHY_green_fI
+       D(  62) water column diagnostic   > PHY_green_fNit
+       D(  63) water column diagnostic   > PHY_green_fPho
+       D(  64) water column diagnostic   > PHY_green_fSil
+       D(  65) water column diagnostic   > PHY_green_fT
+       D(  66) water column diagnostic   > PHY_green_fSal
+       D(  67) water column diagnostic   > PHY_green_gpp_c
+       D(  68) water column diagnostic   > PHY_green_rsp_c
+       D(  69) water column diagnostic   > PHY_green_exc_c
+       D(  70) water column diagnostic   > PHY_green_mor_c
+       D(  71) water column diagnostic   > PHY_green_set_c
+       D(  72) water column diagnostic   > PHY_green_gpp_n
+       D(  73) water column diagnostic   > PHY_green_rsp_n
+       D(  74) water column diagnostic   > PHY_green_exc_n
+       D(  75) water column diagnostic   > PHY_green_mor_n
+       D(  76) water column diagnostic   > PHY_green_set_n
+       D(  77) water column diagnostic   > PHY_green_gpp_p
+       D(  78) water column diagnostic   > PHY_green_rsp_p
+       D(  79) water column diagnostic   > PHY_green_exc_p
+       D(  80) water column diagnostic   > PHY_green_mor_p
+       D(  81) water column diagnostic   > PHY_green_set_p
+       D(  82) water column diagnostic   > PHY_diatom_NtoP
+       D(  83) water column diagnostic   > PHY_diatom_fI
+       D(  84) water column diagnostic   > PHY_diatom_fNit
+       D(  85) water column diagnostic   > PHY_diatom_fPho
+       D(  86) water column diagnostic   > PHY_diatom_fSil
+       D(  87) water column diagnostic   > PHY_diatom_fT
+       D(  88) water column diagnostic   > PHY_diatom_fSal
+       D(  89) water column diagnostic   > PHY_diatom_gpp_c
+       D(  90) water column diagnostic   > PHY_diatom_rsp_c
+       D(  91) water column diagnostic   > PHY_diatom_exc_c
+       D(  92) water column diagnostic   > PHY_diatom_mor_c
+       D(  93) water column diagnostic   > PHY_diatom_set_c
+       D(  94) water column diagnostic   > PHY_diatom_gpp_n
+       D(  95) water column diagnostic   > PHY_diatom_rsp_n
+       D(  96) water column diagnostic   > PHY_diatom_exc_n
+       D(  97) water column diagnostic   > PHY_diatom_mor_n
+       D(  98) water column diagnostic   > PHY_diatom_set_n
+       D(  99) water column diagnostic   > PHY_diatom_gpp_p
+       D( 100) water column diagnostic   > PHY_diatom_rsp_p
+       D( 101) water column diagnostic   > PHY_diatom_exc_p
+       D( 102) water column diagnostic   > PHY_diatom_mor_p
+       D( 103) water column diagnostic   > PHY_diatom_set_p
+       D( 104) water column diagnostic   > PHY_tphy
+       D( 105) water column diagnostic   > PHY_tchla
+       D( 106) water column diagnostic   > PHY_in
+       D( 107) water column diagnostic   > PHY_ip
+       D( 108) water column diagnostic   > PHY_gpp
+       D( 109) water column diagnostic   > PHY_ncp
+       D( 110) water column diagnostic   > PHY_upt_no3
+       D( 111) water column diagnostic   > PHY_upt_nh4
+       D( 112) water column diagnostic   > PHY_upt_n2
+       D( 113) water column diagnostic   > PHY_upt_po4
+       D( 114) water column diagnostic   > PHY_upt_dic
+       D( 115) water column diagnostic   > PHY_set
+       D( 116) water column diagnostic   > PHY_par
+       D( 117) water column diagnostic   > TOT_tn
+       D( 118) water column diagnostic   > TOT_tp
+       D( 119) water column diagnostic   > TOT_toc
+       D( 120) water column diagnostic   > TOT_light
+       D( 121) water column diagnostic   > TOT_par
+       D( 122) water column diagnostic   > TOT_uv
+       D( 123) water column diagnostic   > TOT_extc
+       D(   1) bottom/surface diagnostic ~ SDF_Fsed_oxy
+       D(   2) bottom/surface diagnostic ~ SDF_Fsed_ch4
+       D(   3) bottom/surface diagnostic ~ SDF_Fsed_amm
+       D(   4) bottom/surface diagnostic ~ SDF_Fsed_nit
+       D(   5) bottom/surface diagnostic ~ SDF_Fsed_frp
+       D(   6) bottom/surface diagnostic ~ NCS_ss_sed
+       D(   7) bottom/surface diagnostic ~ NCS_swi
+     WQ plugin active: included Num_WQ_Vars = 32
+     WARNING: Initial profiles problem - expected 25 wd_init_vals entries but got 145
+
+     Wall clock start time :  Sat Apr 18 18:08:50 2026
+
+     Simulation begins...
+     Running day  2460463, 0.82% of days complete
+     Running day  2460464, 1.64% of days complete
+     Running day  2460465, 2.46% of days complete
+     Running day  2460466, 3.28% of days complete
+     Running day  2460467, 4.10% of days complete
+     Running day  2460468, 4.92% of days complete
+     Running day  2460469, 5.74% of days complete
+     Running day  2460470, 6.56% of days complete
+     Running day  2460471, 7.38% of days complete
+     Running day  2460472, 8.20% of days complete
+     Running day  2460473, 9.02% of days complete
+     Running day  2460474, 9.84% of days complete
+     Running day  2460475, 10.66% of days complete
+     Running day  2460476, 11.48% of days complete
+     Running day  2460477, 12.30% of days complete
+     Running day  2460478, 13.11% of days complete
+     Running day  2460479, 13.93% of days complete
+     Running day  2460480, 14.75% of days complete
+     Running day  2460481, 15.57% of days complete
+     Running day  2460482, 16.39% of days complete
+     Running day  2460483, 17.21% of days complete
+     Running day  2460484, 18.03% of days complete
+     Running day  2460485, 18.85% of days complete
+     Running day  2460486, 19.67% of days complete
+     Running day  2460487, 20.49% of days complete
+     Running day  2460488, 21.31% of days complete
+     Running day  2460489, 22.13% of days complete
+     Running day  2460490, 22.95% of days complete
+     Running day  2460491, 23.77% of days complete
+     Running day  2460492, 24.59% of days complete
+     Running day  2460493, 25.41% of days complete
+     Running day  2460494, 26.23% of days complete
+     Running day  2460495, 27.05% of days complete
+     Running day  2460496, 27.87% of days complete
+     Running day  2460497, 28.69% of days complete
+     Running day  2460498, 29.51% of days complete
+     Running day  2460499, 30.33% of days complete
+     Running day  2460500, 31.15% of days complete
+     Running day  2460501, 31.97% of days complete
+     Running day  2460502, 32.79% of days complete
+     Running day  2460503, 33.61% of days complete
+     Running day  2460504, 34.43% of days complete
+     Running day  2460505, 35.25% of days complete
+     Running day  2460506, 36.07% of days complete
+     Running day  2460507, 36.89% of days complete
+     Running day  2460508, 37.70% of days complete
+     Running day  2460509, 38.52% of days complete
+     Running day  2460510, 39.34% of days complete
+     Running day  2460511, 40.16% of days complete
+     Running day  2460512, 40.98% of days complete
+     Running day  2460513, 41.80% of days complete
+     Running day  2460514, 42.62% of days complete
+     Running day  2460515, 43.44% of days complete
+     Running day  2460516, 44.26% of days complete
+     Running day  2460517, 45.08% of days complete
+     Running day  2460518, 45.90% of days complete
+     Running day  2460519, 46.72% of days complete
+     Running day  2460520, 47.54% of days complete
+     Running day  2460521, 48.36% of days complete
+     Running day  2460522, 49.18% of days complete
+     Running day  2460523, 50.00% of days complete
+     Running day  2460524, 50.82% of days complete
+     Running day  2460525, 51.64% of days complete
+     Running day  2460526, 52.46% of days complete
+     Running day  2460527, 53.28% of days complete
+     Running day  2460528, 54.10% of days complete
+     Running day  2460529, 54.92% of days complete
+     Running day  2460530, 55.74% of days complete
+     Running day  2460531, 56.56% of days complete
+     Running day  2460532, 57.38% of days complete
+     Running day  2460533, 58.20% of days complete
+     Running day  2460534, 59.02% of days complete
+     Running day  2460535, 59.84% of days complete
+     Running day  2460536, 60.66% of days complete
+     Running day  2460537, 61.48% of days complete
+     Running day  2460538, 62.30% of days complete
+     Running day  2460539, 63.11% of days complete
+     Running day  2460540, 63.93% of days complete
+     Running day  2460541, 64.75% of days complete
+     Running day  2460542, 65.57% of days complete
+     Running day  2460543, 66.39% of days complete
+     Running day  2460544, 67.21% of days complete
+     Running day  2460545, 68.03% of days complete
+     Running day  2460546, 68.85% of days complete
+     Running day  2460547, 69.67% of days complete
+     Running day  2460548, 70.49% of days complete
+     Running day  2460549, 71.31% of days complete
+     Running day  2460550, 72.13% of days complete
+     Running day  2460551, 72.95% of days complete
+     Running day  2460552, 73.77% of days complete
+     Running day  2460553, 74.59% of days complete
+     Running day  2460554, 75.41% of days complete
+     Running day  2460555, 76.23% of days complete
+     Running day  2460556, 77.05% of days complete
+     Running day  2460557, 77.87% of days complete
+     Running day  2460558, 78.69% of days complete
+     Running day  2460559, 79.51% of days complete
+     Running day  2460560, 80.33% of days complete
+     Running day  2460561, 81.15% of days complete
+     Running day  2460562, 81.97% of days complete
+     Running day  2460563, 82.79% of days complete
+     Running day  2460564, 83.61% of days complete
+     Running day  2460565, 84.43% of days complete
+     Running day  2460566, 85.25% of days complete
+     Running day  2460567, 86.07% of days complete
+     Running day  2460568, 86.89% of days complete
+     Running day  2460569, 87.70% of days complete
+     Running day  2460570, 88.52% of days complete
+     Running day  2460571, 89.34% of days complete
+     Running day  2460572, 90.16% of days complete
+     Running day  2460573, 90.98% of days complete
+     Running day  2460574, 91.80% of days complete
+     Running day  2460575, 92.62% of days complete
+     Running day  2460576, 93.44% of days complete
+     Running day  2460577, 94.26% of days complete
+     Running day  2460578, 95.08% of days complete
+     Running day  2460579, 95.90% of days complete
+     Running day  2460580, 96.72% of days complete
+     Running day  2460581, 97.54% of days complete
+     Running day  2460582, 98.36% of days complete
+     Running day  2460583, 99.18% of days complete
+
+ PHY_cyano_gpp_p      aed_phytoplankton   3D   PHY
+ PHY_cyano_rsp_p      aed_phytoplankton   3D   PHY
+ PHY_cyano_exc_p      aed_phytoplankton   3D   PHY
+ PHY_cyano_mor_p      aed_phytoplankton   3D   PHY
+ PHY_cyano_set_p      aed_phytoplankton   3D   PHY
+ PHY_green_NtoP       aed_phytoplankton   3D   PHY
+ PHY_green_fI         aed_phytoplankton   3D   PHY
+ PHY_green_fNit       aed_phytoplankton   3D   PHY
+ PHY_green_fPho       aed_phytoplankton   3D   PHY
+ PHY_green_fSil       aed_phytoplankton   3D   PHY
+ PHY_green_fT         aed_phytoplankton   3D   PHY
+ PHY_green_fSal       aed_phytoplankton   3D   PHY
+ PHY_green_gpp_c      aed_phytoplankton   3D   PHY
+ PHY_green_rsp_c      aed_phytoplankton   3D   PHY
+ PHY_green_exc_c      aed_phytoplankton   3D   PHY
+ PHY_green_mor_c      aed_phytoplankton   3D   PHY
+ PHY_green_set_c      aed_phytoplankton   3D   PHY
+ PHY_green_gpp_n      aed_phytoplankton   3D   PHY
+ PHY_green_rsp_n      aed_phytoplankton   3D   PHY
+ PHY_green_exc_n      aed_phytoplankton   3D   PHY
+ PHY_green_mor_n      aed_phytoplankton   3D   PHY
+ PHY_green_set_n      aed_phytoplankton   3D   PHY
+ PHY_green_gpp_p      aed_phytoplankton   3D   PHY
+ PHY_green_rsp_p      aed_phytoplankton   3D   PHY
+ PHY_green_exc_p      aed_phytoplankton   3D   PHY
+ PHY_green_mor_p      aed_phytoplankton   3D   PHY
+ PHY_green_set_p      aed_phytoplankton   3D   PHY
+ PHY_diatom_NtoP      aed_phytoplankton   3D   PHY
+ PHY_diatom_fI        aed_phytoplankton   3D   PHY
+ PHY_diatom_fNit      aed_phytoplankton   3D   PHY
+ PHY_diatom_fPho      aed_phytoplankton   3D   PHY
+ PHY_diatom_fSil      aed_phytoplankton   3D   PHY
+ PHY_diatom_fT        aed_phytoplankton   3D   PHY
+ PHY_diatom_fSal      aed_phytoplankton   3D   PHY
+ PHY_diatom_gpp_c     aed_phytoplankton   3D   PHY
+ PHY_diatom_rsp_c     aed_phytoplankton   3D   PHY
+ PHY_diatom_exc_c     aed_phytoplankton   3D   PHY
+ PHY_diatom_mor_c     aed_phytoplankton   3D   PHY
+ PHY_diatom_set_c     aed_phytoplankton   3D   PHY
+ PHY_diatom_gpp_n     aed_phytoplankton   3D   PHY
+ PHY_diatom_rsp_n     aed_phytoplankton   3D   PHY
+ PHY_diatom_exc_n     aed_phytoplankton   3D   PHY
+ PHY_diatom_mor_n     aed_phytoplankton   3D   PHY
+ PHY_diatom_set_n     aed_phytoplankton   3D   PHY
+ PHY_diatom_gpp_p     aed_phytoplankton   3D   PHY
+ PHY_diatom_rsp_p     aed_phytoplankton   3D   PHY
+ PHY_diatom_exc_p     aed_phytoplankton   3D   PHY
+ PHY_diatom_mor_p     aed_phytoplankton   3D   PHY
+ PHY_diatom_set_p     aed_phytoplankton   3D   PHY
+ PHY_tphy             aed_phytoplankton   3D   PHY   TOT
+ PHY_tchla            aed_phytoplankton   3D   PHY
+ PHY_in               aed_phytoplankton   3D   PHY   TOT
+ PHY_ip               aed_phytoplankton   3D   PHY   TOT
+ PHY_gpp              aed_phytoplankton   3D   PHY
+ PHY_ncp              aed_phytoplankton   3D   PHY
+ PHY_upt_no3          aed_phytoplankton   3D   PHY
+ PHY_upt_nh4          aed_phytoplankton   3D   PHY
+ PHY_upt_n2           aed_phytoplankton   3D   PHY
+ PHY_upt_po4          aed_phytoplankton   3D   PHY
+ PHY_upt_dic          aed_phytoplankton   3D   PHY
+ PHY_set              aed_phytoplankton   3D   PHY
+ PHY_par              aed_phytoplankton   3D   PHY
+ PHY_phy_swi_c        aed_phytoplankton   SZ   PHY
+ PHY_phy_swi_n        aed_phytoplankton   SZ   PHY
+ PHY_phy_swi_p        aed_phytoplankton   SZ   PHY
+ TOT_tn               aed_totals          3D   TOT
+ TOT_tp               aed_totals          3D   TOT
+ TOT_toc              aed_totals          3D   TOT
+ TOT_light            aed_totals          3D   TOT
+ TOT_par              aed_totals          3D   TOT
+ TOT_uv               aed_totals          3D   TOT
+ TOT_extc             aed_totals          3D   TOT
+
+  -------------------------------------------------------------------
+
+       D(   8) bottom/surface diagnostic ~ NCS_swi_dz
+       D(   9) bottom/surface diagnostic ~ OXY_oxy_dsf
+       D(  10) bottom/surface diagnostic ~ OXY_oxy_atm
+       D(  11) bottom/surface diagnostic ~ CAR_sed_dic
+       D(  12) bottom/surface diagnostic ~ CAR_atm_co2_flux
+       D(  13) bottom/surface diagnostic ~ CAR_ch4_dsf
+       D(  14) bottom/surface diagnostic ~ CAR_ch4_atm
+       D(  15) bottom/surface diagnostic ~ SIL_dsf_rsi
+       D(  16) bottom/surface diagnostic ~ NIT_amm_dsf
+       D(  17) bottom/surface diagnostic ~ NIT_nit_dsf
+       D(  18) bottom/surface diagnostic ~ PHS_frp_ads_res
+       D(  19) bottom/surface diagnostic ~ PHS_frp_ads_swi
+       D(  20) bottom/surface diagnostic ~ PHS_frp_dsf
+       D(  21) bottom/surface diagnostic ~ OGM_toc_sed
+       D(  22) bottom/surface diagnostic ~ OGM_ton_sed
+       D(  23) bottom/surface diagnostic ~ OGM_top_sed
+       D(  24) bottom/surface diagnostic ~ OGM_poc_swi
+       D(  25) bottom/surface diagnostic ~ OGM_doc_swi
+       D(  26) bottom/surface diagnostic ~ OGM_pon_swi
+       D(  27) bottom/surface diagnostic ~ OGM_don_swi
+       D(  28) bottom/surface diagnostic ~ OGM_pop_swi
+       D(  29) bottom/surface diagnostic ~ OGM_dop_swi
+       D(  30) bottom/surface diagnostic ~ OGM_poc_res
+       D(  31) bottom/surface diagnostic ~ OGM_pon_res
+       D(  32) bottom/surface diagnostic ~ OGM_pop_res
+       D(  33) bottom/surface diagnostic ~ PHY_phy_swi_c
+       D(  34) bottom/surface diagnostic ~ PHY_phy_swi_n
+       D(  35) bottom/surface diagnostic ~ PHY_phy_swi_p
+
+     ----------  AED config : end  ----------
+
+
+     Wall clock finish time : Sat Apr 18 18:08:53 2026
+     Wall clock runtime was 3 seconds : 00:00:03 [hh:mm:ss]
+
+    Model Run Complete
+    -------------------------------------------------------
+

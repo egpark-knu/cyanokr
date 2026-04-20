@@ -1,0 +1,2 @@
+p_name,p_initial,p0,Rgrth,fT_Method,theta_grth,T_std,T_opt,T_max,lightModel,I_K,I_S,KePHY,f_pr,R_resp,theta_resp,w_p,Xcc,R_mort,Ycc,simDINUptake,simDONUptake,simNFixation,simINDynamics,N_o,K_N,X_ncon,X_nmin,X_nmax,simIPDynamics,P_0,K_P,X_pcon,X_pmin,X_pmax,simSiDynamics
+cyano,10,0.03,1.5,1,1.06,25,28,35,1,100,200,0.005,0.005,0.05,1.07,-0.01,50,0.02,50,1,0,1,2,0.035,1.0,0.035,0.03,0.06,2,0.004,0.1,0.004,0.003,0.008,0
